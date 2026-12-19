@@ -12,12 +12,13 @@ Aero is an Android-first AI computer-use assistant written in Rust. The goal: co
 | Agent state machine, sessions, pause/resume/stop, bounded activity log | `aero-core` | Implemented, unit-tested |
 | Provider trait, retry + timeout helper, scripted `MockProvider` | `aero-providers` | Implemented, unit-tested |
 | Controlled agent loop with confirmation and cancellation | `aero-agent` | Implemented, tested with fakes/mocks |
+| Frame throttling, screen-change detection, aspect-fit sizing (raw RGBA in, tiny thumbnail kept) | `aero-vision` | Implemented, unit-tested |
 
 ## What does not exist yet
 
 - OpenAI / Anthropic / Gemini / OpenRouter adapters (only the trait and a mock)
 - Kotlin shell, JNI bridge, MediaProjection capture, AccessibilityService actions, overlay
-- Vision pipeline (frame resize/compression/dedup), voice engine, Keystore credential storage
+- Image compression/encoding for provider upload (JPEG will be produced on the Kotlin side or via a later crate), voice engine, Keystore credential storage
 - Android/APK build (`BUILD_ANDROID.md`), Termux guide, CONTRIBUTING, SECURITY docs
 
 ## Build and test

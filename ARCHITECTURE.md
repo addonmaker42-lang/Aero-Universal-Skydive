@@ -8,6 +8,7 @@ rust/crates/
   aero-core       AgentState/StateMachine, Session (pause/resume/stop, history)
   aero-providers  Provider trait, RetryPolicy, MockProvider
   aero-agent      run(): the loop; ScreenObserver / ActionExecutor / Confirmer traits
+  aero-vision     FrameGate: min-interval throttle + thumbnail diff; fit_within()
 ```
 
 `ScreenObserver` and `ActionExecutor` are the seams where the Kotlin platform shell (MediaProjection, AccessibilityService) will plug in through JNI in a later milestone. Rust owns planning and validation; Kotlin only performs platform calls.

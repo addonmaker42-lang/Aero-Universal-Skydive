@@ -5,6 +5,7 @@ members = [
     "crates/aero-core",
     "crates/aero-providers",
     "crates/aero-agent",
+    "crates/aero-vision",
 ]
 
 [workspace.package]
