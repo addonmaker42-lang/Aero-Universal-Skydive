@@ -1,7 +1,14 @@
 //! Provider-independent AI interface, retry/timeout helper and a scripted mock.
 //!
-//! Real network adapters (OpenAI, Anthropic, Gemini, OpenRouter) are NOT
-//! implemented yet; they will implement [`Provider`] in later milestones.
+//! Adapters: [`anthropic`], [`openai`] (also OpenRouter and other
+//! OpenAI-compatible endpoints) and [`gemini`]. They are tested against a local
+//! fake HTTP server only; they have not been run against the live APIs.
+
+pub mod anthropic;
+pub mod gemini;
+mod http;
+pub mod openai;
+pub mod secret;
 
 use std::collections::VecDeque;
 use std::sync::Mutex;

@@ -18,3 +18,19 @@ jobs:
         run: cargo build --workspace --all-targets
       - name: Test
         run: cargo test --workspace
+
+  android-arm64:
+    name: Cross-compile (aarch64-linux-android)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+      - name: Build all crates for Android arm64 (API 29)
+        run: cargo ndk -t arm64-v8a -P 29 build --release --workspace

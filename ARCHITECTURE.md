@@ -6,7 +6,7 @@ Loop: **Observe → Understand → Plan → Validate → Execute → Verify → 
 rust/crates/
   aero-actions    Action schema, parse_proposed(), validate()
   aero-core       AgentState/StateMachine, Session (pause/resume/stop, history)
-  aero-providers  Provider trait, RetryPolicy, MockProvider
+  aero-providers  Provider trait, RetryPolicy, MockProvider, anthropic/openai/gemini adapters
   aero-agent      run(): the loop; ScreenObserver / ActionExecutor / Confirmer traits
   aero-vision     FrameGate: min-interval throttle + thumbnail diff; fit_within()
 ```
