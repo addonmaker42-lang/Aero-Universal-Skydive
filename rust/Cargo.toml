@@ -6,6 +6,7 @@ members = [
     "crates/aero-providers",
     "crates/aero-agent",
     "crates/aero-vision",
+    "crates/aero-ffi",
 ]
 
 [workspace.package]
@@ -23,6 +24,7 @@ tokio = { version = "1", features = ["rt", "macros", "sync", "time"] }
 tokio-util = "0.7"
 uuid = { version = "1", features = ["v4"] }
 base64 = "0.22"
+jni = "0.21"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 
 [profile.release]
