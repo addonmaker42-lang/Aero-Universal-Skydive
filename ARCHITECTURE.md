@@ -8,8 +8,11 @@ rust/crates/
   aero-core       AgentState/StateMachine, Session (pause/resume/stop, history)
   aero-providers  Provider trait, RetryPolicy, MockProvider, anthropic/openai/gemini adapters
   aero-agent      run(): the loop; ScreenObserver / ActionExecutor / Confirmer traits
+  aero-ffi        JNI wrappers for com.aero.RustBridge (cdylib libaero_ffi.so)
   aero-vision     FrameGate: min-interval throttle + thumbnail diff; fit_within()
 ```
+
+`android/` holds the Kotlin shell (Gradle, no AndroidX yet).
 
 `ScreenObserver` and `ActionExecutor` are the seams where the Kotlin platform shell (MediaProjection, AccessibilityService) will plug in through JNI in a later milestone. Rust owns planning and validation; Kotlin only performs platform calls.
 
